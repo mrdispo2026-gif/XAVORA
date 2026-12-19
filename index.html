@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XAVORA — Premium Analytics</title>
+<style>
+:root{--bg:#0b0c0f;--panel:#14161b;--panel2:#1b1e24;--gold:#d9b45b;--gold2:#f1d58a;--muted:#a6a8ad;--line:#2b2e35;--white:#f7f5ef;--green:#72c99a;--red:#e78b82}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px/1.5 Inter,system-ui,Arial,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.top{position:sticky;top:0;z-index:10;background:#0b0c0fee;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.nav{max-width:1180px;margin:auto;padding:14px 20px;display:flex;align-items:center;gap:18px;justify-content:space-between}
+.brand{font-weight:900;letter-spacing:4px;color:var(--gold);font-size:23px}.brand small{display:block;font-size:9px;letter-spacing:3px;color:#aaa;font-weight:600}
+.navlinks{display:flex;gap:7px;flex-wrap:wrap}.navlinks button,.ghost{background:transparent;border:1px solid transparent;color:#c6c6c6;padding:9px 12px;border-radius:10px}
+.navlinks button.active,.navlinks button:hover{border-color:#806a38;color:var(--gold2);background:#d9b45b12}
+.wrap{max-width:1180px;margin:auto;padding:28px 20px 60px}
+.hero{background:radial-gradient(ellipse at 80% 10%,#6e55261f,transparent 45%),linear-gradient(135deg,#1b1b1b,#101115 65%);border:1px solid #554526;border-radius:24px;padding:clamp(24px,5vw,56px);position:relative;overflow:hidden}
+.eyebrow{color:var(--gold);font-size:11px;letter-spacing:3px;font-weight:800;text-transform:uppercase}
+h1{font-size:clamp(36px,6vw,64px);line-height:1.02;margin:16px 0;max-width:680px;letter-spacing:-2px}
+h1 span{color:var(--gold)}.lead{max-width:620px;color:#c2c2c2;font-size:17px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.btn{border:0;border-radius:10px;padding:12px 17px;background:linear-gradient(135deg,var(--gold2),#b68b35);color:#17130a;font-weight:800}
+.btn.secondary{background:transparent;border:1px solid #776037;color:var(--gold2)}
+.btn.danger{background:#572d2b;color:#ffd5d0}.btn.small{padding:8px 11px;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.grid.two{grid-template-columns:repeat(2,1fr)}.grid.four{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:20px}
+.card h3{margin:5px 0 8px}.muted{color:var(--muted)}.gold{color:var(--gold2)}.big{font-size:29px;font-weight:850}
+.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:34px 0 14px}.sectionhead h2{margin:0;font-size:24px}
+.tag{display:inline-flex;padding:4px 9px;border-radius:99px;font-size:11px;font-weight:800;background:#d9b45b18;color:var(--gold2);border:1px solid #806a3855}
+.tag.green{color:var(--green);background:#72c99a12;border-color:#72c99a44}.tag.red{color:var(--red);background:#e78b8212;border-color:#e78b8244}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.line{height:1px;background:var(--line);margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:12px 9px;border-bottom:1px solid var(--line)}th{color:#aaa;font-size:11px;text-transform:uppercase;letter-spacing:1px}
+input,select,textarea{width:100%;background:#0e1014;border:1px solid #373a42;color:white;padding:11px;border-radius:9px;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+label{display:block;color:#bcbcbc;font-size:12px;margin:10px 0 6px}.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.hidden{display:none!important}.notice{padding:12px 14px;border-radius:10px;background:#d9b45b12;border:1px solid #806a3855;color:#e6d5a8;font-size:13px}
+.metric{font-size:25px;font-weight:850}.footer{border-top:1px solid var(--line);padding:25px 20px;color:#8e9095;text-align:center;font-size:12px}
+.plan{position:relative}.plan.featured{border-color:#9a7a39;box-shadow:0 0 0 1px #9a7a3928}.price{font-size:31px;font-weight:900;color:var(--gold2)}
+.list{padding-left:18px;color:#c3c3c3}.list li{margin:7px 0}
+.empty{padding:28px;text-align:center;color:#aaa;border:1px dashed #41434a;border-radius:12px}
+@media(max-width:760px){.nav{align-items:flex-start;flex-direction:column;gap:10px}.navlinks{width:100%;overflow-x:auto;flex-wrap:nowrap}.navlinks button{white-space:nowrap}.grid,.grid.two,.grid.four{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.wrap{padding:18px 14px 45px}.sectionhead{align-items:flex-start;flex-direction:column}table{min-width:600px}.tablewrap{overflow-x:auto}}
+</style>
+</head>
+<body>
+<header class="top"><nav class="nav">
+  <div class="brand">XAVORA<small>PREMIUM ANALYTICS</small></div>
+  <div class="navlinks">
+    <button class="active" data-page="home">Accueil</button>
+    <button data-page="member">Espace membre</button>
+    <button data-page="vip">VIP</button>
+    <button data-page="admin">Administration</button>
+  </div>
+</nav></header>
+<main class="wrap">
+<section id="home" class="page">
+  <div class="hero">
+    <div class="eyebrow">Données • Discipline • Analyse</div>
+    <h1>L'analyse fait<br><span>la différence.</span></h1>
+    <p class="lead">Bienvenue dans XAVORA, votre espace d'analyses sportives et de statistiques de jeux. Consultez les tendances, comprenez les probabilités et suivez les résultats sans promesse de gains.</p>
+    <div class="actions"><button class="btn" onclick="go('vip')">Découvrir les offres VIP</button><button class="btn secondary" onclick="go('member')">Mon espace membre</button></div>
+  </div>
+  <div class="grid four">
+    <div class="card"><div class="muted">Analyses publiées</div><div class="big" id="homeCount">03</div><div class="muted">Démonstration</div></div>
+    <div class="card"><div class="muted">Catégories</div><div class="big">04</div><div class="muted">Sports & jeux</div></div>
+    <div class="card"><div class="muted">Accès gratuit</div><div class="big">24/7</div><div class="muted">Consultation du site</div></div>
+    <div class="card"><div class="muted">Style</div><div class="big gold">GOLD</div><div class="muted">Édition XAVORA</div></div>
+  </div>
+  <div class="sectionhead"><h2>Analyses récentes</h2><span class="tag">Exemples fictifs</span></div>
+  <div id="publicSignals" class="grid"></div>
+  <div class="sectionhead"><h2>Nos catégories</h2></div>
+  <div class="grid">
+    <div class="card"><div class="eyebrow">01 / SPORT</div><h3>Football & sports</h3><p class="muted">Forme, statistiques, confrontations et probabilités documentées.</p></div>
+    <div class="card"><div class="eyebrow">02 / CRASH</div><h3>Jeux crash</h3><p class="muted">Historique et explication des mécaniques aléatoires. Aucun prochain multiplicateur ne peut être prédit de façon fiable.</p></div>
+    <div class="card"><div class="eyebrow">03 / CASINO</div><h3>Autres jeux</h3><p class="muted">Règles, probabilités théoriques et informations responsables.</p></div>
+  </div>
+  <div class="notice" style="margin-top:18px">Les analyses affichées dans cette maquette sont des exemples fictifs. Elles ne constituent pas des conseils financiers ni une garantie de résultat. Les jeux d'argent comportent un risque de perte.</div>
+</section>
+
+<section id="member" class="page hidden">
+  <div class="sectionhead"><div><div class="eyebrow">Espace personnel</div><h2>Mon espace membre</h2></div><span class="tag green">Compte démo</span></div>
+  <div class="grid two">
+    <div class="card"><div class="muted">Bienvenue</div><h2 id="memberName">Membre XAVORA</h2><p class="muted">Gérez votre profil et consultez votre niveau d'accès.</p><label>Votre nom</label><input id="nameInput" placeholder="Ex. David"><button class="btn small" style="margin-top:10px" onclick="saveName()">Enregistrer le nom</button></div>
+    <div class="card"><div class="muted">Mon abonnement</div><div class="big gold" id="memberPlan">GRATUIT</div><p class="muted" id="memberExpiry">Aucun abonnement payant actif.</p><button class="btn secondary small" onclick="go('vip')">Voir les offres</button></div>
+  </div>
+  <div class="sectionhead"><h2>Historique des analyses</h2></div><div id="memberHistory" class="card"></div>
+</section>
+
+<section id="vip" class="page hidden">
+  <div class="sectionhead"><div><div class="eyebrow">Accès premium</div><h2>Choisissez votre formule</h2></div><span class="tag">Tarifs de démonstration</span></div>
+  <p class="muted">Les paiements ne sont pas activés dans cette maquette. Les demandes d'abonnement sont simulées.</p>
+  <div class="grid">
+    <div class="card plan"><div class="eyebrow">STARTER</div><h3>VIP 24 heures</h3><div class="price">1 000 <small>FCFA</small></div><ul class="list"><li>Accès aux analyses premium</li><li>Historique des publications</li><li>Durée : 24 heures</li></ul><button class="btn secondary" onclick="requestPlan('VIP 24 heures')">Choisir cette offre</button></div>
+    <div class="card plan featured"><span class="tag">POPULAIRE</span><div class="eyebrow" style="margin-top:12px">STANDARD</div><h3>VIP 7 jours</h3><div class="price">3 500 <small>FCFA</small></div><ul class="list"><li>Accès premium pendant 7 jours</li><li>Analyses et statistiques détaillées</li><li>Historique des publications</li></ul><button class="btn" onclick="requestPlan('VIP 7 jours')">Choisir cette offre</button></div>
+    <div class="card plan"><div class="eyebrow">ELITE</div><h3>VIP 30 jours</h3><div class="price">10 000 <small>FCFA</small></div><ul class="list"><li>Accès premium pendant 30 jours</li><li>Analyses et statistiques détaillées</li><li>Suivi des performances</li></ul><button class="btn secondary" onclick="requestPlan('VIP 30 jours')">Choisir cette offre</button></div>
+  </div>
+  <div id="vipMessage" class="notice hidden" style="margin-top:18px"></div>
+  <div class="card" style="margin-top:18px"><h3>Transparence & responsabilité</h3><p class="muted">XAVORA ne garantit aucun gain. Les jeux de hasard ne peuvent pas être prédits à partir des résultats précédents. Avant toute commercialisation, les services, paiements et contenus liés aux jeux d'argent doivent être vérifiés au regard des lois locales et des conditions des prestataires.</p></div>
+</section>
+
+<section id="admin" class="page hidden">
+  <div class="sectionhead"><div><div class="eyebrow">Console de gestion</div><h2>Administration XAVORA</h2></div><span class="tag red">Mode démo — non sécurisé</span></div>
+  <div class="notice">Cette console est uniquement une maquette locale. Elle ne comporte pas de véritable authentification, base de données ni contrôle d'accès. Ne l'utilisez pas pour gérer de vrais clients ou paiements.</div>
+  <div class="grid four">
+    <div class="card"><div class="muted">Analyses</div><div class="metric" id="adminSignals">3</div></div>
+    <div class="card"><div class="muted">Demandes VIP</div><div class="metric" id="adminRequests">0</div></div>
+    <div class="card"><div class="muted">Membres démo</div><div class="metric">1</div></div>
+    <div class="card"><div class="muted">Paiements réels</div><div class="metric">0</div></div>
+  </div>
+  <div class="grid two">
+    <div class="card"><h3>Publier une analyse</h3>
+      <label>Catégorie</label><select id="cat"><option>Football</option><option>Basketball</option><option>Jeux crash — statistiques</option><option>Casino — probabilités</option><option>Autre sport</option></select>
+      <label>Titre</label><input id="sigTitle" placeholder="Ex. Analyse du match du jour">
+      <label>Contenu / statistiques</label><textarea id="sigBody" rows="4" placeholder="Présentez les données, la méthode et les limites..."></textarea>
+      <label>Visibilité</label><select id="visibility"><option value="Public">Public</option><option value="VIP">VIP</option></select>
+      <button class="btn" style="margin-top:14px" onclick="publish()">Publier l'analyse</button>
+    </div>
+    <div class="card"><h3>Demandes d'abonnement</h3><div id="requests"><div class="empty">Aucune demande pour le moment.</div></div></div>
+  </div>
+  <div class="sectionhead"><h2>Publications</h2></div><div id="adminList" class="card"></div>
+</section>
+</main>
+<footer class="footer">XAVORA • PREMIUM ANALYTICS • Maquette interactive — version de démonstration<br>Jouez de manière responsable. Aucune prédiction ne garantit un résultat.</footer>
+<script>
+const demoSignals=[
+{id:1,cat:"Football",title:"Étude statistique — Match exemple",body:"Exemple pédagogique : comparer la forme récente, les buts marqués et encaissés, ainsi que les absences confirmées. Aucune sélection de pari n'est fournie.",visibility:"Public",date:"Aujourd'hui"},
+{id:2,cat:"Jeux crash — statistiques",title:"Comprendre la volatilité",body:"Les résultats passés ne permettent pas de prévoir le prochain multiplicateur. Analyse descriptive uniquement.",visibility:"VIP",date:"Aujourd'hui"},
+{id:3,cat:"Casino — probabilités",title:"Probabilités théoriques",body:"Présentation pédagogique de l'avantage de la maison et de la variance selon les règles du jeu.",visibility:"Public",date:"Hier"}
+];
+let signals=[...demoSignals],requests=[];
+let userName="Membre XAVORA",plan="GRATUIT";
+function go(page){document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));document.getElementById(page).classList.remove('hidden');document.querySelectorAll('.navlinks button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if(page==="admin")renderAdmin();if(page==="member")renderMember();window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function signalCard(s){return `<article class="card"><div class="row"><span class="tag">${esc(s.cat)}</span><span class="muted" style="font-size:11px">${esc(s.date)}</span></div><h3>${esc(s.title)}</h3><p class="muted">${esc(s.body)}</p><div class="line"></div><span class="tag ${s.visibility==='VIP'?'':'green'}">${esc(s.visibility)}</span></article>`}
+function renderSignals(){document.getElementById('publicSignals').innerHTML=signals.filter(s=>s.visibility==='Public').slice().reverse().map(signalCard).join('')||'<div class="empty">Aucune analyse publique.</div>';document.getElementById('homeCount').textContent=String(signals.length).padStart(2,'0');}
+function saveName(){const v=document.getElementById('nameInput').value.trim();if(v){userName=v;renderMember();}}
+function renderMember(){document.getElementById('memberName').textContent=userName;document.getElementById('memberPlan').textContent=plan;document.getElementById('memberExpiry').textContent=plan==='GRATUIT'?'Aucun abonnement payant actif.':'Demande enregistrée en mode démo — accès non activé.';document.getElementById('memberHistory').innerHTML=signals.slice().reverse().map(s=>`<div class="row"><div><b>${esc(s.title)}</b><div class="muted">${esc(s.cat)} • ${esc(s.date)}</div></div><span class="tag">${esc(s.visibility)}</span></div><div class="line"></div>`).join('')||'<div class="empty">Aucun historique.</div>';}
+function requestPlan(p){requests.push({name:userName,plan:p,status:"À traiter"});document.getElementById('vipMessage').classList.remove('hidden');document.getElementById('vipMessage').textContent=`Demande de démonstration enregistrée pour ${p}. Aucun paiement n'a été effectué et aucun accès VIP réel n'est activé.`;renderAdmin();}
+function publish(){const title=document.getElementById('sigTitle').value.trim(),body=document.getElementById('sigBody').value.trim();if(!title||!body){alert('Veuillez remplir le titre et le contenu.');return;}signals.push({id:Date.now(),cat:document.getElementById('cat').value,title,body,visibility:document.getElementById('visibility').value,date:new Date().toLocaleDateString('fr-FR')});document.getElementById('sigTitle').value='';document.getElementById('sigBody').value='';renderSignals();renderAdmin();alert('Analyse ajoutée à la maquette.');}
+function renderAdmin(){document.getElementById('adminSignals').textContent=signals.length;document.getElementById('adminRequests').textContent=requests.length;document.getElementById('requests').innerHTML=requests.length?requests.map((r,i)=>`<div class="row"><div><b>${esc(r.plan)}</b><div class="muted">${esc(r.name)} • ${esc(r.status)}</div></div><button class="btn small secondary" onclick="requests.splice(${i},1);renderAdmin()">Retirer</button></div><div class="line"></div>`).join(''):'<div class="empty">Aucune demande pour le moment.</div>';document.getElementById('adminList').innerHTML=signals.slice().reverse().map((s,i)=>`<div class="row"><div><b>${esc(s.title)}</b><div class="muted">${esc(s.cat)} • ${esc(s.visibility)}</div></div><button class="btn small danger" onclick="deleteSignal(${s.id})">Supprimer</button></div><div class="line"></div>`).join('')||'<div class="empty">Aucune publication.</div>';}
+function deleteSignal(id){signals=signals.filter(s=>s.id!==id);renderSignals();renderAdmin();}
+renderSignals();renderMember();renderAdmin();
+</script>
+</body></html>
